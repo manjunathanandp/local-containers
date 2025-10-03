@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+
+  spark-master:
+    image: bitnami/spark:latest
+    container_name: spark-master
+    environment:
+      - SPARK_MODE=master
+      - SPARK_RPC_AUTHENTICATION_ENABLED=no
+      - SPARK_RPC_ENCRYPTION_ENABLED=no
+      - SPARK_LOCAL_STORAGE_ENCRYPTION_ENABLED=no
+      - SPARK_SSL_ENABLED=no
+    ports:
+      - "7077:7077"
+      - "8080:8080"
+
+  spark-worker-1:
+    image: bitnami/spark:latest
+    container_name: spark-worker-1
+    environment:
+      - SPARK_MODE=worker
+      - SPARK_MASTER_URL=spark://spark-master:7077
+    depends_on:
+      - spark-master
+
+  beam-job-server:
+    image: apache/beam_spark_job_server:latest
+    container_name: beam-job-server
+    environment:
+      - EXPANSION_PORT=8099
+      - SPARK_MASTER_URL=spark://spark-master:7077
+    ports:
+      - "8099:8099"
+    depends_on:
+      - spark-master

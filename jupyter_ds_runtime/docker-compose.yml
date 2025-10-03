@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  jupyter:
+    image: jupyter/datascience-notebook:latest
+    container_name: jupyter-ds
+    ports:
+      - "8888:8888"
+    volumes:
+      - "C:/Manjunath/New Laptop/Manjunath/repo:/home/jovyan/work"
+      - "./jupyter_notebook_config.py:/etc/jupyter/jupyter_notebook_config.py"
+      - "C:/Manjunath/New Laptop/Manjunath/repo/machine-learning/datasets:/home/jovyan/datasets"
+    restart: unless-stopped
