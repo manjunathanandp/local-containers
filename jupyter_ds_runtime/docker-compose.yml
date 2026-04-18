@@ -1,13 +1,12 @@
-version: "3.9"
-
 services:
   jupyter:
     image: jupyter/datascience-notebook:latest
-    container_name: jupyter-ds
+    container_name: sm-jupyter-ds-central
     ports:
       - "8888:8888"
     volumes:
       - "C:/Manjunath/New Laptop/Manjunath/repo:/home/jovyan/work"
       - "./jupyter_notebook_config.py:/etc/jupyter/jupyter_notebook_config.py"
       - "C:/Manjunath/New Laptop/Manjunath/repo/machine-learning/datasets:/home/jovyan/datasets"
+    command: bash -lc 'if [ -f /home/jovyan/work/local-containers/jupyter_ds_runtime/requirements.txt ]; then echo "Found requirements file"; pip install -r /home/jovyan/work/local-containers/jupyter_ds_runtime/requirements.txt; else echo "Requirements file not found"; fi && start-notebook.sh --NotebookApp.token=""'
     restart: unless-stopped
